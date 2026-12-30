@@ -338,6 +338,22 @@ function discussion({get,put,button,bar,key,like,choose,reflect,make,$,announce}
       meta.append(remove)
     }
     item.append(meta,make('p',row.body))
+    // Only the database can supply a verified author reply. Names are guest text.
+    item.id='guest-'+row.id
+    if(row.reply && row.repliedAt){
+      const reply=make('div','',{class:'jr-owner-reply','aria-label':'站長回覆'})
+      reply.style.cssText='margin:14px 0 4px clamp(0px,3vw,44px);padding:14px 18px;background:var(--sheet);border-left:3px solid var(--accent);border-radius:0 10px 10px 0'
+      const label=make('div','',{class:'jr-author'})
+      const author=make('strong','JJ・站長')
+      author.style.color='var(--accent)'
+      const icon=mark('study')
+      icon.style.color='var(--accent)'
+      const copy=make('p',row.reply)
+      copy.style.margin='7px 0 0'
+      label.append(icon,author,make('time',dateFmt.format(new Date(row.repliedAt)),{datetime:row.repliedAt}))
+      reply.append(label,copy)
+      item.append(reply)
+    }
     results.append(item)
     cursor=row.id
   }

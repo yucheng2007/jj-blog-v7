@@ -219,3 +219,14 @@ h2{font-size:1.46rem}.pager{gap:5px}.pager>*{padding:5px 7px;min-width:34px}.hom
 .prose .highlight,.prose .chroma{max-width:100%;overflow-x:auto}
 .prose pre code{white-space:pre}
 @media(max-width:760px){.gridBooks .item.isbook .bookimage{padding-top:42px}.bar .brand{flex-shrink:0}.quick{margin-left:auto}.foot nav{gap:14px}}
+
+/* Keep both halves of a feature headline together at every width. */
+@media (max-width:600px) {
+ .home .feature .lead {min-width:0}
+ .home .feature .lead h1 {font-size:clamp(1.34rem,6.65vw,1.86rem);line-height:1.42;overflow-wrap:anywhere;text-wrap:balance}
+ .prose pre {max-width:100%; overflow-x:auto}
+ .prose img,.prose video {max-width:100%;height:auto}
+ .story h1,.item h3 {overflow-wrap:anywhere}
+}
+.home .feature .lead h1 .v7-title-end {display:block;text-wrap:balance}
+.home .feature .lead h1 .v7-title-sep {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

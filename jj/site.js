@@ -31,7 +31,19 @@ function sync(){
 }
 let index
 function catalog(){return index??=fetch(base+'index.json').then(r=>{if(!r.ok)throw Error('index');return r.json()}).then(a=>a.map(x=>({...x,words:normalize([x.title,x.categories,x.tags,x.contents].join(' '))}))).catch(()=>{index=null;return []})}
-const terms=q=>q.trim().split(/\s+/).map(normalize).filter(Boolean)
+const titleRank=(title,q)=>{
+ const text=normalize(title).replace(/[《》]/g,''),needle=q.join('')
+ if(text===needle)return 0
+ if(text.startsWith(needle))return 1
+ if(q.every(t=>text.includes(t)))return 2
+ return 3
+}
+const order=(array,q,label)=>{
+ if(!q.length)return array
+ const weight=new Map(array.map(x=>[x,titleRank(label(x),q)]))
+ return array.sort((a,b)=>weight.get(a)-weight.get(b))
+}
+const terms=q=>q.replace(/[《》]/g,'').trim().split(/\s+/).map(normalize).filter(Boolean)
 const match=(q,s)=>q.every(t=>s.includes(t))
 const finder=$('#finder'),hits=$('#hits'),field=$('#find'),zoom=$('#zoom')
 let searchNo=0
@@ -39,7 +51,7 @@ async function search(){
  const id=++searchNo,q=terms(field.value)
  const rows=await catalog()
  if(id!==searchNo)return
- const arr=rows.filter(r=>match(q,r.words))
+ const arr=order(rows.filter(r=>match(q,r.words)),q,r=>r.title)
  hits.replaceChildren(make('p',!rows.length?'搜尋索引暫時無法讀取，請稍後再試。':q.length?'找到 '+arr.length+' 篇文章':'最近文章'))
  for(const r of arr.slice(0,8)){const a=make('a',r.title,{href:r.path});a.append(make('time',r.date));hits.append(a)}
  if(arr.length>8)hits.append(make('a','查看全部結果 ›',{href:base+'search/?q='+encodeURIComponent(field.value)}))
@@ -57,7 +69,7 @@ if(panel){
  const fkey=books?'tag':'c'
  let cat=args.get(fkey)||'',list=args.get('v')==='list',page=Math.max(1,parseInt(args.get('p'),10)||1),words=new Map(),ticket=0
  if(!$$('[data-filter]').some(b=>b.dataset.filter===cat))cat=''
- q.value=args.get('q')||'';year.value=args.get('year')||'';if(year.selectedIndex<0)year.selectedIndex=0
+ q.value=args.get('q')||args.get('s')||'';year.value=args.get('year')||'';if(year.selectedIndex<0)year.selectedIndex=0
  const setArgs=()=>{
  const v=new URLSearchParams()
  for(const [k,s] of Object.entries({[fkey]:cat,year:year.value,q:q.value.trim(),v:list?'list':'',p:page>1?page:''}))if(s)v.set(k,s)
@@ -85,6 +97,7 @@ if(panel){
  if(!(cat==='未分類'&&!choices.length)&&!choices.map(normalize).includes(normalize(cat)))return false}
  return !parts.length||match(parts,words.get(key)||normalize(el.textContent))
  })
+ order(out,parts,el=>el.querySelector('h3')?.textContent||'')
  const size=books&&!list?15:10,pages=Math.ceil(out.length/size)
  page=Math.min(page,Math.max(1,pages));setArgs()
  for(const b of $$('[data-filter]'))b.setAttribute('aria-pressed',b.dataset.filter===cat)

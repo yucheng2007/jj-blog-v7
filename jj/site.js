@@ -25,7 +25,7 @@ try{saved=new Set(JSON.parse(get('jj-local-reads','[]')).map(s=>pathname(s.start
 function sync(){
  for(const b of $$('button[data-save]')){
  const on=saved.has(pathname(b.dataset.save)),label=on?'取消收藏':'收藏'
- b.title=label;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',label+' '+(b.closest('.item')?.querySelector('h3')?.innerText||$('h1')?.innerText||'文章'))
+ b.title=label;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',label+' '+(b.dataset.readerTitle||b.closest('.item')?.querySelector('h3')?.innerText||$('h1')?.innerText||'文章'))
  }
  $('.quick i').hidden=!saved.size
 }
@@ -167,4 +167,14 @@ let pending=false
 addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{progress();pending=false})}},{passive:true})
 addEventListener('pageshow',e=>{if(e.persisted){try{saved=new Set(JSON.parse(get('jj-local-reads','[]')))}catch{}sync();if(panel)refresh()}})
 sync();progress()
+// Enhance the server-rendered fallback only on articles and the first homepage.
+const lead=$('.home .feature')
+if((prose && $('.story .related')) || lead){
+ const assets=new URL('./',document.currentScript.src)
+ const css=make('link','',{rel:'stylesheet',href:new URL('reader-1.css',assets).href})
+ document.head.append(css)
+ import(new URL('reader-1.js',assets).href).then(({start})=>{
+   start({catalog,pathname,base,current,get,put,announce,sync,lead,prose,make,$})
+ }).catch(()=>{/* Preserve the standard Hugo article navigation and related links. */})
+}
 })()

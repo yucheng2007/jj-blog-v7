@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdfcf9">
+
+<meta name="generator" content="Hugo 0.117.0">
+
+
+<title>Git 版本控管工具：SourceTree 介紹｜JJ’s Blog</title>
+<link rel="canonical" href="https://yucheng2007.github.io/jj-blog-v7/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/">
+<meta name="description" content="從 SVN 到 TortoiseGit，再到 SourceTree，真正的轉變不是工具，而是開發思維的進化。">
+<meta property="og:site_name" content="JJ’s Blog"><meta property="og:title" content="Git 版本控管工具：SourceTree 介紹">
+<meta property="og:description" content="從 SVN 到 TortoiseGit，再到 SourceTree，真正的轉變不是工具，而是開發思維的進化。"><meta property="og:url" content="https://yucheng2007.github.io/jj-blog-v7/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/">
+<meta property="og:image" content="https://yucheng2007.github.io/jj-blog-v7/jj/images/covers/53.webp">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="JJ’s Blog" href="/jj-blog-v7/index.xml">
+<link rel="icon" href="/jj-blog-v7/jj/mark.svg"><link rel="stylesheet" href="/jj-blog-v7/jj/style.css">
+<script defer src="/jj-blog-v7/jj/site.js"></script>
+</head>
+<body data-section="blog" data-kind="page">
+<a class="skip" href="#main">直接看內容</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" lang="en" href="/jj-blog-v7/" aria-label="JJ’s Blog 首頁"><img src="/jj-blog-v7/jj/mark.svg" width="43" height="40" alt="">JJ’s Blog</a>
+<nav aria-label="主選單">
+<a href="/jj-blog-v7/">首頁</a>
+<a href="/jj-blog-v7/books/">閱讀書櫃</a>
+<a href="/jj-blog-v7/blog/" aria-current="page">全部文章</a>
+<a href="/jj-blog-v7/about/">關於 JJ</a>
+</nav>
+<div class="quick"><a class="searchBtn" href="/jj-blog-v7/search/" data-search aria-label="搜尋文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.3 5.3"/>
+
+</svg>
+<span>搜尋文章</span><kbd>/</kbd></a><a class="iconbtn" href="/jj-blog-v7/saved/" aria-label="我的收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+<i hidden></i></a></div>
+</div><div id="progress"></div></header>
+
+<main id="main">
+
+<div class="wrap story"><article><div class="bread"><a data-return href="/jj-blog-v7/blog/">返回文章列表</a><span> / </span><a class="category" href="/jj-blog-v7/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a></div>
+<h1>Git 版本控管工具：SourceTree 介紹</h1>
+<div class="storyMeta"><div class="byline"><time datetime="2025-04-02">2025.04.02</time><span>7 分鐘</span>
+</div><div class="storyTools"><button data-font="-1" aria-label="縮小文字">A−</button><button data-font="1" aria-label="放大文字">A+</button><button class="save iconbtn" type="button" data-save="/jj-blog-v7/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" aria-pressed="false" aria-label="收藏 Git 版本控管工具：SourceTree 介紹" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+<button data-copy aria-label="複製文章網址"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+</button></div></div>
+<p class="intro">從 SVN 到 TortoiseGit，再到 SourceTree，真正的轉變不是工具，而是開發思維的進化。</p>
+<details class="mobileToc" hidden><summary>本文目錄</summary><nav></nav></details>
+<button class="mainPhoto" data-picture aria-label="放大文章封面"><img src="/jj-blog-v7/jj/images/covers/53.webp" alt="Git 版本控管工具：SourceTree 介紹"><i><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.3 5.3"/>
+
+</svg>
+</i></button>
+<section class="prose"><h4 id="版本控管的重要性">▍版本控管的重要性</h4>
+<p><strong>版本控管（Version Control）</strong> 對於寫程式的人來說應該不會陌生，它不只是團隊協作的重要基礎，更是維護程式品質與專案穩定性的關鍵工具。</p>
+<p>相信有使用過版控系統的朋友，都能體會到好的版控帶你上天堂，套用一張近期爆紅的「吉卜力風漫畫」讓大家對版控這件事有共鳴 XD</p>
+<p><img src="/jj-blog-v7/jj/images/pages/220.webp" alt="tech_008_02">
+</p>
+<p>我自己使用版控多年的經驗，雖然也沒到大師級非常的透徹所有功能，但在團隊開發中，若沒有好的版本控管工具，就很容易發生以下情形：</p>
+<ol>
+<li>
+<p>檔案衝突無法即時且正確處理。</p>
+</li>
+<li>
+<p>難以追蹤每次修改的原因與內容。</p>
+</li>
+<li>
+<p>團隊之間不易同步最新程式碼，造成溝通失誤、效率低落。</p>
+</li>
+</ol>
+<p>透過版本控管系統，開發者能夠有效追蹤代碼變更、管理多個版本，並在出現錯誤時迅速回退到先前的穩定狀態。</p>
+<p>常見的版本控管技術首推 Git，它分散式架構與強大的分支操作功能，已成為大多數軟體專案的標準配置。接下來，我會先簡要介紹幾款常見的版本控管工具和使用者介面（UI）工具，包含：<strong>SVN、TortoiseGit、SourceTree</strong>，並進一步分享為什麼後來我將主要工具切換到 SourceTree。</p>
+<h4 id="常見的版本控管工具介紹與比較">▍常見的版本控管工具介紹與比較</h4>
+<p>以下簡單整理這幾年工作中實際使用過的版本控管工具（Version Control Tools），並針對每款工具的使用經驗與優缺點做個概要說明，提供給有需要的朋友參考：</p>
+<ol>
+<li>
+<p><strong>SVN（Subversion）：集中式版本控管</strong></p>
+<p><img src="/jj-blog-v7/jj/images/pages/221.webp" alt="tech_008_03">
+</p>
+<ul>
+<li>SVN 是一種集中式的版本控管工具（Centralized Version Control），所有的程式碼都集中存放於伺服器上。當使用者要進行開發時，會從伺服器下載一個工作複本（Working Copy），最後再將修改推回到中央伺服器。</li>
+<li>雖然 SVN 在早期廣為使用，但現在多數新專案都轉向分散式版本控管（Git 為代表），主要是 Git 更適合大量的分支作業與分散協作。</li>
+</ul>
+</li>
+<li>
+<p><strong>TortoiseGit：Git 的圖形化界面工具</strong></p>
+<p><img src="/jj-blog-v7/jj/images/pages/222.webp" alt="tech_008_04">
+</p>
+<ul>
+<li>TortoiseGit 以「外殼整合」（Shell Integration）的方式提供了在 Windows 檔案總管右鍵點選的 Git 相關功能。因為其名稱與 SVN 介面工具 TortoiseSVN 的介面風格相仿，也被許多人用來作為從 SVN 轉移到 Git 的初始圖形化介面。</li>
+</ul>
+</li>
+<li>
+<p><a href="https://www.inote.tw/sourcetree">SourceTree</a>：跨平台的 Git／Mercurial 圖形化工具</p>
+<p><img src="/jj-blog-v7/jj/images/pages/223.webp" alt="tech_008_05">
+</p>
+<ul>
+<li>SourceTree 是一款由 Atlassian 開發的免費圖形化版本控制工具（GUI），專為 Git 和 Mercurial 設計，適用於 Windows 和 macOS 平台。它提供直觀的使用者介面，讓開發者能夠輕鬆管理本地與遠端的代碼倉庫，並簡化 Git 的操作流程，特別適合不熟悉命令行的使用者。</li>
+</ul>
+</li>
+</ol>
+<p><img src="/jj-blog-v7/jj/images/pages/224.webp" alt="tech_008_06">
+</p>
+<h4 id="sourcetree-是什麼為什麼推薦使用">▍SourceTree 是什麼？為什麼推薦使用？</h4>
+<p>首先，先快速講一下為什麼會想要介紹 SourceTree 這款版控軟體，最主要是被它的操作介面與一站式的管理燒到，真的是比我習慣的 TortoiseGit 還方便很多。</p>
+<p>SourceTree 是一款由 Atlassian 開發的免費 Git 和 Mercurial 客戶端管理工具，跨平台設計適用於 Windows 和 Mac OS。它提供了一個直觀的圖形用戶界面（GUI），使開發者能夠更輕鬆地管理版本控制，而無需使用命令行，下面介紹一下我看到的優點：</p>
+<ol>
+<li>
+<p><strong>版本控管可視化</strong></p>
+<ul>
+<li>SourceTree 透過「樹狀視圖」將本地端與遠端的分支、標籤（Tags）及 Commit 歷程整齊且清晰地呈現。對於一些需要同時管理多條分支，而且可能有多人協作的專案，能立即看出哪條分支正處於活躍狀態、哪條分支已完成功能等待合併。</li>
+<li><strong>好處</strong>：避免誤開發到錯誤分支，減少合併衝突時的焦頭爛額。</li>
+</ul>
+</li>
+<li>
+<p><strong>干擾少、專案管理更順暢</strong></p>
+<ul>
+<li>
+<p>相較於命令列（CLI）的 Git 操作，SourceTree 最大的價值在於可視化與操作簡便：</p>
+<ul>
+<li>透過滑鼠點擊就能完成 <strong>Stage</strong>（暫存）、<strong>Commit</strong>、<strong>Push</strong>、<strong>Pull</strong>、<strong>Merge</strong> 等操作。</li>
+<li>修改檔內容可在介面內直接看到變更比較（Diff），並且可選擇對個別檔案或個別行進行部分暫存（Partial Staging）。</li>
+</ul>
+</li>
+<li>
+<p>對很多對 Git 指令還不夠熟悉的開發者而言，這樣的 GUI 介面在學習曲線、效率與出錯風險之間，取得了一個相當良好的平衡點。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>跨平台與多遠端平台支援</strong></p>
+<ul>
+<li>SourceTree 不只支援 Windows，也支援 macOS，甚至提供了部分 Linux 變通方案（雖然官方並未完整支援 Linux）。</li>
+<li>無論你的專案在 GitHub、GitLab 還是 Bitbucket，都可以快速匯入並管理。</li>
+</ul>
+</li>
+</ol>
+<p>雖然我自己事都在 Windows 上開發，但 SourceTree 的跨平台設計，讓不管是 Windows 工作站開發，還是 Mac 上做前端或行動裝置 App 開發，都能夠滿足多種作業系統下的開發需求，對跨平台開發者而言相當友善。</p>
+<h4 id="曾經使用-tortoisegit為何最後換成-sourcetree">▍曾經使用 TortoiseGit，為何最後換成 SourceTree？</h4>
+<p>我以往的開發都是使用 TortoiseGit，這套也算是我入門 Git 圖形化操作的工具。過去曾經有用過 SVN，後來也轉到 Git，就一直使用大家熟悉的小烏龜 TortoiseGit。</p>
+<p>原則上大規模的專案使用都沒問題，但近期頻繁操作，與跟同事交流，我發現 TortoiseGit 在以下幾個點上有些力不從心，這也導致我想轉 SourceTree，下面簡單就 TortoiseGit 與 SourceTree 在幾項比較上做分析：</p>
+<ol>
+<li>
+<p><strong>分支管理的易讀性</strong></p>
+<ul>
+<li>TortoiseGit 雖然能從右鍵功能表切分支、合併等等，但多分支情況下視覺化稍嫌不足。</li>
+<li>SourceTree 的樹狀結構可以在同一個視圖中輕鬆追蹤多條分支變化，讓合併衝突前的檢查更為輕鬆直覺。</li>
+</ul>
+</li>
+<li>
+<p><strong>批次處理與整合度</strong></p>
+<ul>
+<li>當專案同時含多個子模組（Submodule），或需要經常同步不同遠端倉庫時，在 SourceTree 內可以用更「集中的方式」批次執行或檢視各模組情況。</li>
+<li>TortoiseGit 雖然可以做到類似操作，<strong>但需要在各個資料夾中分別執行操作</strong>，容易發生遺漏或因記憶錯誤而造成分支混亂。</li>
+</ul>
+</li>
+<li>
+<p><strong>UI 與使用者體驗</strong></p>
+<ul>
+<li>SourceTree 提供了更直覺的檔案比對工具，包含明確的 Diff、歷史記錄比對、也可安裝額外的外部比對工具（如 Beyond Compare、Kaleidoscope 等）與之整合。</li>
+<li>TortoiseGit 的對話框雖然中規中矩，但缺乏對大量分支交互的完整支援，也沒有統一的「<strong>一站式操作流程</strong>」。</li>
+</ul>
+</li>
+</ol>
+<p>簡單總整一下 SourceTree 最讓我驚豔的地方還是「<strong>方便</strong>」，尤其在開發規模更大、分支更多元，或需要在不同平台跨專案協作，SourceTree 或許能帶來更一致的使用體驗與更高的開發效率。</p>
+<h4 id="總結">▍總結</h4>
+<p>這篇不是教你怎麼操作 Git 指令，也不會逐一比較各款版本控管工具的功能，而是從實際使用者的角度，分享幾個主流工具的體驗與心得。如果是想要知道實際操作跟使用技巧，這幾款開源的工具，網路上教學很多，大家自行 Google 或是問 AI 就行了。</p>
+<p>在目前軟體開發生態中，<strong>版本控管的必備工具幾乎都是使用 Git</strong>。然而，如何「<strong>更有效率地</strong>」掌握 Git 的操作細節，就看你選擇了什麼樣的圖形化介面工具。</p>
+<p>最終該選哪一款工具，還是要回到<strong>團隊的開發流程</strong>與<strong>個人的操作習慣</strong>。如果你偏好清楚直覺的視覺化介面、流暢的分支管理，以及良好的平台整合性，那麼 <strong>SourceTree</strong> 就很推薦值得一試。</p>
+</section>
+<div class="storyFoot"><a href="/jj-blog-v7/blog/" data-return>返回列表</a><a href="#main">回到文章開頭 ↑</a></div>
+
+<section class="related"><h2>延伸閱讀</h2>
+<article class="item" data-path="/jj-blog-v7/blog/t010_21_lessons_from_14_years_at_google/" data-year="2026" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/jj-blog-v7/blog/t010_21_lessons_from_14_years_at_google/" tabindex="-1" aria-label="Google 資深工程師的 21 條守則：寫程式之外的修煉">
+  <img src="/jj-blog-v7/jj/images/covers/25.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/jj-blog-v7/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2026-01-07">2026.01.07</time><span>7 分鐘</span>
+</div>
+  <h3><a href="/jj-blog-v7/blog/t010_21_lessons_from_14_years_at_google/" title="Google 資深工程師的 21 條守則：寫程式之外的修煉">Google 資深工程師的 21 條守則：寫程式之外的修煉</a></h3><p>當你專注於可控之事，並清楚知道自己正在用時間交換什麼，每一個選擇就不再是被動，而是刻意的人生決定。</p></div>
+  <button class="save iconbtn" type="button" data-save="/jj-blog-v7/blog/t010_21_lessons_from_14_years_at_google/" aria-pressed="false" aria-label="收藏 Google 資深工程師的 21 條守則：寫程式之外的修煉" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+
+</article>
+
+<article class="item" data-path="/jj-blog-v7/blog/t009_gemini_certification_for_educators/" data-year="2025" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/jj-blog-v7/blog/t009_gemini_certification_for_educators/" tabindex="-1" aria-label="Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得">
+  <img src="/jj-blog-v7/jj/images/covers/36.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/jj-blog-v7/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2025-09-15">2025.09.15</time><span>5 分鐘</span>
+</div>
+  <h3><a href="/jj-blog-v7/blog/t009_gemini_certification_for_educators/" title="Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得">Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得</a></h3><p>AI 的價值，不在於取代老師，而在於賦予老師更強大的力量。</p></div>
+  <button class="save iconbtn" type="button" data-save="/jj-blog-v7/blog/t009_gemini_certification_for_educators/" aria-pressed="false" aria-label="收藏 Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+
+</article>
+
+<article class="item" data-path="/jj-blog-v7/blog/t007_deepseek_v3/" data-year="2025" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/jj-blog-v7/blog/t007_deepseek_v3/" tabindex="-1" aria-label="DeepSeek V3：中國新創如何以1/11成本挑戰全球頂尖AI模型？">
+  <img src="/jj-blog-v7/jj/images/covers/64.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/jj-blog-v7/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2025-01-18">2025.01.18</time><span>9 分鐘</span>
+</div>
+  <h3><a href="/jj-blog-v7/blog/t007_deepseek_v3/" title="DeepSeek V3：中國新創如何以1/11成本挑戰全球頂尖AI模型？">DeepSeek V3：中國新創如何以1/11成本挑戰全球頂尖AI模型？</a></h3><p>年輕的 DeepSeek 團隊證明，創新無關經驗或規模，而在於如何用有限的資源突破無限的可能。</p></div>
+  <button class="save iconbtn" type="button" data-save="/jj-blog-v7/blog/t007_deepseek_v3/" aria-pressed="false" aria-label="收藏 DeepSeek V3：中國新創如何以1/11成本挑戰全球頂尖AI模型？" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+
+</article>
+</section>
+</article><aside class="toc"><h2>本文目錄</h2><nav aria-label="本文目錄"></nav><a class="tocEnd" href="/jj-blog-v7/books/">閱讀書櫃 ›</a></aside></div>
+</main>
+<footer><div class="wrap foot"><a class="brand" lang="en" href="/jj-blog-v7/"><img src="/jj-blog-v7/jj/mark.svg" width="40" height="40" alt="">JJ’s Blog</a><span>閱讀、技術與生活筆記</span><nav><a href="/jj-blog-v7/about/">關於 JJ</a><a href="/jj-blog-v7/index.xml">RSS</a></nav></div></footer>
+<dialog id="finder" aria-label="搜尋文章"><form id="search-form" action="/jj-blog-v7/search/"><label for="find">搜尋文章</label><button type="button" data-close aria-label="關閉搜尋"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button><input id="find" name="q" type="search" placeholder="輸入書名、主題或內文" autocomplete="off" maxlength="120"></form><div id="hits" aria-live="polite"></div></dialog>
+<dialog id="zoom" aria-label="放大圖片"><div class="zoomBar"><button data-size>放大圖片</button><button data-close aria-label="關閉圖片"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button></div><div class="canvas"></div></dialog>
+<div id="live" role="status" aria-live="polite"></div><button id="up" class="iconbtn" aria-label="回到頂端" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 14 7-7 7 7"/>
+
+</svg>
+</button>
+</body></html>

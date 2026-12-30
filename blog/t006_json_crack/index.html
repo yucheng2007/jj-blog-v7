@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdfcf9">
+
+<meta name="generator" content="Hugo 0.117.0">
+
+
+<title>JSON Crack：JSON 數據結構閱讀的好幫手｜JJ’s Blog</title>
+<link rel="canonical" href="https://yucheng2007.github.io/jj-blog-v7/blog/t006_json_crack/">
+<meta name="description" content="JSON Crack 不僅是視覺化工具，更是提升開發效率的好夥伴。">
+<meta property="og:site_name" content="JJ’s Blog"><meta property="og:title" content="JSON Crack：JSON 數據結構閱讀的好幫手">
+<meta property="og:description" content="JSON Crack 不僅是視覺化工具，更是提升開發效率的好夥伴。"><meta property="og:url" content="https://yucheng2007.github.io/jj-blog-v7/blog/t006_json_crack/">
+<meta property="og:image" content="https://yucheng2007.github.io/jj-blog-v7/jj/images/covers/67.webp">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="JJ’s Blog" href="/jj-blog-v7/index.xml">
+<link rel="icon" href="/jj-blog-v7/jj/mark.svg"><link rel="stylesheet" href="/jj-blog-v7/jj/style.css">
+<script defer src="/jj-blog-v7/jj/site.js"></script>
+</head>
+<body data-section="blog" data-kind="page">
+<a class="skip" href="#main">直接看內容</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" lang="en" href="/jj-blog-v7/" aria-label="JJ’s Blog 首頁"><img src="/jj-blog-v7/jj/mark.svg" width="43" height="40" alt="">JJ’s Blog</a>
+<nav aria-label="主選單">
+<a href="/jj-blog-v7/">首頁</a>
+<a href="/jj-blog-v7/books/">閱讀書櫃</a>
+<a href="/jj-blog-v7/blog/" aria-current="page">全部文章</a>
+<a href="/jj-blog-v7/about/">關於 JJ</a>
+</nav>
+<div class="quick"><a class="searchBtn" href="/jj-blog-v7/search/" data-search aria-label="搜尋文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.3 5.3"/>
+
+</svg>
+<span>搜尋文章</span><kbd>/</kbd></a><a class="iconbtn" href="/jj-blog-v7/saved/" aria-label="我的收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+<i hidden></i></a></div>
+</div><div id="progress"></div></header>
+
+<main id="main">
+
+<div class="wrap story"><article><div class="bread"><a data-return href="/jj-blog-v7/blog/">返回文章列表</a><span> / </span><a class="category" href="/jj-blog-v7/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a></div>
+<h1>JSON Crack：JSON 數據結構閱讀的好幫手</h1>
+<div class="storyMeta"><div class="byline"><time datetime="2025-01-05">2025.01.05</time><span>5 分鐘</span>
+</div><div class="storyTools"><button data-font="-1" aria-label="縮小文字">A−</button><button data-font="1" aria-label="放大文字">A+</button><button class="save iconbtn" type="button" data-save="/jj-blog-v7/blog/t006_json_crack/" aria-pressed="false" aria-label="收藏 JSON Crack：JSON 數據結構閱讀的好幫手" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+<button data-copy aria-label="複製文章網址"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+</button></div></div>
+<p class="intro">JSON Crack 不僅是視覺化工具，更是提升開發效率的好夥伴。</p>
+<details class="mobileToc" hidden><summary>本文目錄</summary><nav></nav></details>
+<button class="mainPhoto" data-picture aria-label="放大文章封面"><img src="/jj-blog-v7/jj/images/covers/67.webp" alt="JSON Crack：JSON 數據結構閱讀的好幫手"><i><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.3 5.3"/>
+
+</svg>
+</i></button>
+<section class="prose"><h6 id="json-crackjson-數據結構閱讀的好幫手">JSON Crack：JSON 數據結構閱讀的好幫手</h6>
+<p>JSON（JavaScript Object Notation）是我們在開發時，常會用到資料交換的主流格式，無論是 API 回應、設定檔案，還是資料儲存，JSON 無處不在。而當 JSON 資料變得複雜且層級深時，往往我們就會需要花費大量時間手動解析，甚至可能因為結構過於繁瑣而出錯。</p>
+<p>如果你也跟我一樣在寫程式的時候，常常會需要處理到 JSON 格式，想要找一款比 Notepad++ 更直覺於閱讀 JSON 檔案的工具，那這款 <strong>JSON Crack</strong> 絕對可以嘗試看看。</p>
+<h4 id="json-crack-對比-notepad-強在哪裡">▍JSON Crack 對比 Notepad++ 強在哪裡？</h4>
+<p>JSON Crack 也算是一次無意間逛網頁看到有人介紹，試玩一下覺得圖形化的介面，真的是有點小驚豔。</p>
+<p>在討論 JSON Crack 的優勢之前，我們先來看看過往處理 JSON 資料的方式。通常，我自己習慣會使用文字編輯器（如 Notepad++、VS Code）或瀏覽器內建的 JSON 格式化工具來檢視 JSON 資料。然而，這些方法存在以下幾個明顯的限制：</p>
+<ul>
+<li>
+<p><strong>可讀性差</strong>：當 JSON 資料層級過深或結構複雜時，僅靠縮排和顏色標註很難快速理解整體結構。</p>
+</li>
+<li>
+<p><strong>缺乏互動性</strong>：傳統工具僅能靜態顯示 JSON，無法進行互動式的探索或視覺化。</p>
+</li>
+<li>
+<p><strong>格式轉換繁瑣</strong>：如果需要將 JSON 轉換為其他格式（如 CSV 或 YAML），通常需要額外的工具或程式碼。</p>
+</li>
+</ul>
+<p>相比之下，JSON Crack 提供了以下幾個顯著的優勢：</p>
+<ul>
+<li>
+<p><strong>視覺化呈現</strong>：JSON Crack 能將 JSON 資料轉換為互動式的圖表或樹狀結構，讓使用者能直觀地理解資料的層級和關聯性。</p>
+</li>
+<li>
+<p><strong>多格式支援</strong>：除了 JSON，JSON Crack 還支援 YAML、CSV、XML 等格式的轉換與視覺化，極大地提升了資料處理的靈活性。</p>
+</li>
+<li>
+<p><strong>即時操作與驗證</strong>：JSON Crack 提供了格式化、美化、驗證等功能，讓使用者能快速檢查資料的正確性，並生成 JSON Schema 或其他程式碼結構。</p>
+</li>
+</ul>
+<p>JSON Crack 的核心技術基於現代前端框架 React 和 D3.js，確保圖表的動態性與互動性。此外，JSON Crack 無縫整合到 VS Code 編輯器中，讓使用者能直接在編輯器中進行視覺化操作。</p>
+<h4 id="json-crack-的核心功能與技術優勢">▍JSON Crack 的核心功能與技術優勢</h4>
+<p>JSON Crack 的功能亮點，主要就是<strong>視覺化、格式轉換、即時驗證</strong>等。網路上也有分享了一些這款工具的特點，這邊簡單列幾項：</p>
+<ol>
+<li>
+<p><strong>即時視覺化</strong>：JSON Crack 能夠即時將 JSON 資料轉換為視覺化結構，幫助使用者快速理解複雜的 JSON 內容。透過視覺化的方式，使用者可以輕鬆地檢視和導航 JSON 樹狀結構，避免了手動解析的繁瑣過程。</p>
+</li>
+<li>
+<p><strong>簡單易用的介面</strong>：該工具提供了一個使用簡單且直覺的介面，讓開發者和分析師都能快速上手。使用者只需將 JSON 資料複製到平台上，即可立即生成視覺化圖表，無需繁複的設定或操作。</p>
+</li>
+<li>
+<p><strong>支援大型 JSON 文件</strong>：即使面對非常大的 JSON 文件，JSON Crack 也能夠有效處理並視覺化，不會因為資料量大而影響性能。這使得該工具特別適合處理來自大型系統或 API 的資料。</p>
+</li>
+<li>
+<p><strong>開放源碼與社群支持</strong>：JSON Crack 是一個開放原始碼專案，這意味著使用者可以自由使用、修改和貢獻該工具。強大的社群支持也意味著該工具不斷獲得更新和改進，以滿足各種不同的需求。</p>
+</li>
+<li>
+<p><strong>多功能支援</strong>：除了基本的視覺化功能外，JSON Crack 還支援 JSON 的格式化和美化，讓資料更具可讀性。這些功能對於開發和除錯都非常有幫助，特別是在處理結構複雜的 JSON 資料時。</p>
+</li>
+<li>
+<p><strong>跨平台使用</strong>：JSON Crack 可直接在網頁上使用，無需下載或安裝任何軟體，這讓它成為一個極為便利的工具，無論在何處使用都能輕鬆上手。</p>
+</li>
+</ol>
+<p><img src="/jj-blog-v7/jj/images/pages/269.webp" alt="tech_006_02">
+</p>
+<h3 id="結語demo-數據結構的好用工具">▍結語：DEMO 數據結構的好用工具</h3>
+<p>總結來說，JSON Crack 是一款功能強大且易於使用的工具，特別適合那些經常處理 JSON 資料的開發者和資料分析師。</p>
+<p>以我現在來說，比較會用在 code reivew 時，要快速跟團隊成員說明資料儲存的設計概念時，這款圖形化工具很適合。它的視覺化功能、多格式支援以及程式碼生成能力，極大地提升了資料處理的效率和準確性。</p>
+<p>當然，作為一款工具，JSON Crack 仍有改進空間，例如提升大型資料集的處理速度、支援更多語言和格式等。</p>
+<p>我嘗試過把目前專案開發的 JSON 檔案餵給它，它會出現字元上限的限制，可能因為我是玩免費版，付費後應該就沒這問題了 XD</p>
+<blockquote>
+<p>You have reached the limit of 10000 characters. Please upgrade to premium or delete 65817 characters to continue editing.（您已達到 10000 個字元的限制。請升級到高級版或刪除 65817 個字元以繼續編輯。）</p>
+</blockquote>
+<p>最後，目前主要是以<a href="https://todiagram.com/editor">線上網頁平台</a>的方式編輯，也支援安裝 <a href="https://chromewebstore.google.com/detail/todiagram/gpcnkpjdmgihedngamkhendifclghjhn">Chrome 插件</a>。另外，如果訂閱的話，還可以解鎖不好便利的功能， 像是 Modify Data、Compare Data 或是 Load large datasets 等功能，但因為 JSON 只算是我開發中的一小環，所以 JSON Crack 比較像是發現有趣的小工具，推薦給大家使用看看囉！</p>
+</section>
+<div class="storyFoot"><a href="/jj-blog-v7/blog/" data-return>返回列表</a><a href="#main">回到文章開頭 ↑</a></div>
+
+<section class="related"><h2>延伸閱讀</h2>
+<article class="item" data-path="/jj-blog-v7/blog/t010_21_lessons_from_14_years_at_google/" data-year="2026" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/jj-blog-v7/blog/t010_21_lessons_from_14_years_at_google/" tabindex="-1" aria-label="Google 資深工程師的 21 條守則：寫程式之外的修煉">
+  <img src="/jj-blog-v7/jj/images/covers/25.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/jj-blog-v7/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2026-01-07">2026.01.07</time><span>7 分鐘</span>
+</div>
+  <h3><a href="/jj-blog-v7/blog/t010_21_lessons_from_14_years_at_google/" title="Google 資深工程師的 21 條守則：寫程式之外的修煉">Google 資深工程師的 21 條守則：寫程式之外的修煉</a></h3><p>當你專注於可控之事，並清楚知道自己正在用時間交換什麼，每一個選擇就不再是被動，而是刻意的人生決定。</p></div>
+  <button class="save iconbtn" type="button" data-save="/jj-blog-v7/blog/t010_21_lessons_from_14_years_at_google/" aria-pressed="false" aria-label="收藏 Google 資深工程師的 21 條守則：寫程式之外的修煉" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+
+</article>
+
+<article class="item" data-path="/jj-blog-v7/blog/t009_gemini_certification_for_educators/" data-year="2025" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/jj-blog-v7/blog/t009_gemini_certification_for_educators/" tabindex="-1" aria-label="Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得">
+  <img src="/jj-blog-v7/jj/images/covers/36.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/jj-blog-v7/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2025-09-15">2025.09.15</time><span>5 分鐘</span>
+</div>
+  <h3><a href="/jj-blog-v7/blog/t009_gemini_certification_for_educators/" title="Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得">Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得</a></h3><p>AI 的價值，不在於取代老師，而在於賦予老師更強大的力量。</p></div>
+  <button class="save iconbtn" type="button" data-save="/jj-blog-v7/blog/t009_gemini_certification_for_educators/" aria-pressed="false" aria-label="收藏 Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+
+</article>
+
+<article class="item" data-path="/jj-blog-v7/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" data-year="2025" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/jj-blog-v7/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" tabindex="-1" aria-label="Git 版本控管工具：SourceTree 介紹">
+  <img src="/jj-blog-v7/jj/images/covers/53.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/jj-blog-v7/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2025-04-02">2025.04.02</time><span>7 分鐘</span>
+</div>
+  <h3><a href="/jj-blog-v7/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" title="Git 版本控管工具：SourceTree 介紹">Git 版本控管工具：SourceTree 介紹</a></h3><p>從 SVN 到 TortoiseGit，再到 SourceTree，真正的轉變不是工具，而是開發思維的進化。</p></div>
+  <button class="save iconbtn" type="button" data-save="/jj-blog-v7/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" aria-pressed="false" aria-label="收藏 Git 版本控管工具：SourceTree 介紹" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+
+</article>
+</section>
+</article><aside class="toc"><h2>本文目錄</h2><nav aria-label="本文目錄"></nav><a class="tocEnd" href="/jj-blog-v7/books/">閱讀書櫃 ›</a></aside></div>
+</main>
+<footer><div class="wrap foot"><a class="brand" lang="en" href="/jj-blog-v7/"><img src="/jj-blog-v7/jj/mark.svg" width="40" height="40" alt="">JJ’s Blog</a><span>閱讀、技術與生活筆記</span><nav><a href="/jj-blog-v7/about/">關於 JJ</a><a href="/jj-blog-v7/index.xml">RSS</a></nav></div></footer>
+<dialog id="finder" aria-label="搜尋文章"><form id="search-form" action="/jj-blog-v7/search/"><label for="find">搜尋文章</label><button type="button" data-close aria-label="關閉搜尋"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button><input id="find" name="q" type="search" placeholder="輸入書名、主題或內文" autocomplete="off" maxlength="120"></form><div id="hits" aria-live="polite"></div></dialog>
+<dialog id="zoom" aria-label="放大圖片"><div class="zoomBar"><button data-size>放大圖片</button><button data-close aria-label="關閉圖片"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button></div><div class="canvas"></div></dialog>
+<div id="live" role="status" aria-live="polite"></div><button id="up" class="iconbtn" aria-label="回到頂端" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 14 7-7 7 7"/>
+
+</svg>
+</button>
+</body></html>

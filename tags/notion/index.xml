@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>歷史標籤・notion｜JJ’s Blog</title>
@@ -6,7 +6,7 @@
     <description>歷史標籤・notion</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-tw</language>
-    <lastBuildDate>Thu, 19 Oct 2023 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/jj-blog-v7/tags/notion/index.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Thu, 19 Oct 2023 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/jj-blog-v7/tags/notion/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>淺談時間複雜度與空間複雜度 Time &amp; Space Complexity</title>
       <link>https://yucheng2007.github.io/jj-blog-v7/blog/t003_%E6%B7%BA%E8%AB%87%E6%99%82%E9%96%93%E8%A4%87%E9%9B%9C%E5%BA%A6%E8%88%87%E7%A9%BA%E9%96%93%E8%A4%87%E9%9B%9C%E5%BA%A6/</link>

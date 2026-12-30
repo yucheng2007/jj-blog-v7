@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>歷史標籤・markdown｜JJ’s Blog</title>
@@ -6,7 +6,7 @@
     <description>歷史標籤・markdown</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-tw</language>
-    <lastBuildDate>Tue, 10 Oct 2023 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/jj-blog-v7/tags/markdown/index.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Tue, 10 Oct 2023 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/jj-blog-v7/tags/markdown/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Notion 10 個我最常用的 Markdown 語法介紹</title>
       <link>https://yucheng2007.github.io/jj-blog-v7/blog/t002_notion10%E5%80%8B%E6%88%91%E6%9C%80%E5%B8%B8%E7%94%A8%E7%9A%84markdown%E8%AA%9E%E6%B3%95%E4%BB%8B%E7%B4%B9/</link>

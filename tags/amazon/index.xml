@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>歷史標籤・amazon｜JJ’s Blog</title>
@@ -6,7 +6,7 @@
     <description>歷史標籤・amazon</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-tw</language>
-    <lastBuildDate>Sat, 10 Jul 2021 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/jj-blog-v7/tags/amazon/index.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Sat, 10 Jul 2021 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/jj-blog-v7/tags/amazon/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>貝佐斯傳：從電商之王到物聯網中樞，亞馬遜成功的關鍵</title>
       <link>https://yucheng2007.github.io/jj-blog-v7/blog/b004_%E8%B2%9D%E4%BD%90%E6%96%AF%E5%82%B3/</link>

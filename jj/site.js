@@ -187,7 +187,28 @@ if((prose && $('.story .related')) || lead){
  const css=make('link','',{rel:'stylesheet',href:new URL('reader-1.css',assets).href})
  document.head.append(css)
  import(new URL('reader-1.js',assets).href).then(({start})=>{
-   start({catalog,pathname,base,current,get,put,announce,sync,lead,prose,make,$})
+   // The reader calls sync after each render, just before attaching the home shelf.
+   let photos
+   async function syncCards(){
+     sync()
+     const posts=await catalog()
+     photos??=new Map(posts.filter(p=>!p.book && p.thumbnail).map(p=>[p.path,p.thumbnail]))
+     for(const a of $$('.jr-pick > a')){
+       const art=$('.jr-art:not(.jr-book):not(.jr-photo)',a)
+       const src=photos.get(a.getAttribute('href'))
+       if(!art || !src || !(src.startsWith(base+'jj/images/') || src.startsWith(base+'images/')))continue
+       const icon=art.firstElementChild,original=art.className
+       const img=make('img','',{alt:'',loading:'lazy',decoding:'async'})
+       img.addEventListener('error',()=>{
+         art.className=original
+         art.replaceChildren(icon)
+       },{once:true})
+       art.className='jr-art jr-photo'
+       art.replaceChildren(img)
+       img.src=src
+     }
+   }
+   start({catalog,pathname,base,current,get,put,announce,sync:syncCards,lead,prose,make,$})
  }).catch(()=>{/* Preserve the standard Hugo article navigation and related links. */})
 }
 })()
